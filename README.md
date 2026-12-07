@@ -66,10 +66,14 @@ Browse everything with `/plugin` and pull in updates with
 ### Claude Desktop
 
 Claude Desktop has no plugin marketplace — Skills are uploaded one at a time as
-a `.zip`. Each release of this repository attaches one pre-built zip per
-`betterplan-*` skill to its [GitHub Release](https://github.com/yourbetterplan/skills/releases).
+a `.zip`. Pushing a tag (e.g. `v0.3.0`) builds and attaches one versioned zip
+per `betterplan-*` skill — `betterplan-workflow-0.4.0.zip`, and so on — to that
+[GitHub Release](https://github.com/yourbetterplan/skills/releases).
 
-1. Download the skill(s) you want from the latest release's assets.
+1. Download the skill(s) you want from the latest release's assets. The
+   version in the filename is the skill's own version, not the release tag —
+   every release republishes all ten, so only the filenames of the ones that
+   actually changed will differ from the previous release.
 2. In Claude Desktop: *Settings → Capabilities → Skills → Upload skill*, and
    pick the downloaded `.zip`.
 
@@ -103,10 +107,26 @@ pi install git:github.com/yourbetterplan/skills
 
 ## Releasing
 
-`make desktop-skills` builds one `.zip` per `betterplan-*` skill under
-`dist/claude-desktop/`, ready to attach to a GitHub Release. It packages the
-last **committed** state (`git archive` from `HEAD`), not the working tree, so
-commit before building. `make clean-desktop-skills` removes `dist/`.
+Each skill's own version lives in its `SKILL.md` frontmatter
+(`metadata.version`) — bump it whenever that skill's behavior changes.
+`.claude-plugin/marketplace.json` mirrors those versions for the Claude Code
+plugin schema; it is generated, never hand-edited.
+
+- `make check-versions` — fails if `marketplace.json` has drifted from any
+  `SKILL.md`. Runs in CI on every push and pull request, and before every
+  release build.
+- `make sync-versions` — regenerates `marketplace.json` from the `SKILL.md`
+  files. Run this after bumping a skill's version, then commit the result.
+- `make desktop-skills` — builds one versioned `.zip` per `betterplan-*` skill
+  (e.g. `betterplan-workflow-0.4.0.zip`) under `dist/claude-desktop/`. Packages
+  the last **committed** state (`git archive` from `HEAD`), not the working
+  tree, so commit first.
+- `make clean-desktop-skills` — removes `dist/`.
+
+Pushing a tag matching `v*` (e.g. `v0.3.0`) triggers
+`.github/workflows/release.yml`, which runs `check-versions` and
+`desktop-skills` and attaches the resulting zips to the GitHub Release for
+that tag.
 
 ## Third-party skills
 
