@@ -1,6 +1,7 @@
 .DS_Store
 node_modules/
 .scratch/
+dist/
 
 # Python — must never end up inside a skill, the `skills` CLI ships whatever
 # it finds there (and chokes on the machine-local symlinks in a venv).
