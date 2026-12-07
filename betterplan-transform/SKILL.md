@@ -7,7 +7,7 @@ description: >
   document. Run from the project root. Re-runnable: re-transforms everything, overwrites
   existing references.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # betterplan-transform

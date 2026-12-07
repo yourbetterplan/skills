@@ -10,7 +10,7 @@ description: >
   .betterplan/EXTRACTION-REPORT.md. Re-runnable: updates existing files,
   preserves manual edits via markers.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # betterplan-extract

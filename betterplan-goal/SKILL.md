@@ -10,7 +10,7 @@ description: >
   betterplan-extract. Re-invocable: sharpens an existing goal rather than
   starting over. Delegates the interview itself to the generic grilling skill.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # betterplan-goal
